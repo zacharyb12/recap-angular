@@ -1,0 +1,29 @@
+<h1>Input et output</h1>
+
+<div>
+    <ul>
+        <li>@Input() : Permet à un composant de recevoir une valeur d'un parent</li>
+        <li>@Output() : permet de preciser que un composant va emettre une valeur à un moment donné</li>
+    </ul>
+
+    <ul>
+        <li>
+            dès qu'on utilise une balise dans un composant ( < app - nom-composant >)
+        </li>
+        <li>On à la possibilité de fournir des informations à un composant si les bon paramètres on été implémenter </li>
+        <li>Pour récupérer une valeur depuis le parent : [valueFromParent]="valueParent" </li>
+        <li>Pour emettre une valeur depuis l'enfant , une methode doit etre implémenter dans le parent , c'est cette methode qui sera transmise à l'enfant</li>
+        <li> au niveau du parent dans la balise enfant on attend un evenement qui encapsule la valeur : (emetteur)="addProduct($event)" </li>
+        <li>au niveau de l'enfant : @Output() emetteur : EventEmitter< Product > = new EventEmitter est l'émetteur</li>
+        <li>et une methode qui declenche cette transmission : this.emetteur.emit(this.product);</li>
+    </ul>
+</div>
+
+<div>
+    <h3>Valeur parent</h3>
+    <p>{{valueParent}}</p>
+
+    <div>
+        <app-input-component (emetteur)="updateValue($event)"></app-input-component>
+    </div>
+</div>

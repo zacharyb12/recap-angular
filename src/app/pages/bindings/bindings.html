@@ -1,0 +1,20 @@
+<h1>Binding</h1>
+
+<div>
+    <h3>Binding one-way</h3>
+    <p>une propriété du fichier typescript est affiché dans la page html avec les doubles accolades : {{valeur}}</p>
+</div>
+
+<div>
+    <h3>Two-way binding</h3>
+    <p>Permet de lié un input à une variable grace à deux éléments : [(ngModel)] dans l'input et l'import du FormsModule</p>
+    <input type="text" [(ngModel)]="valeurTwoWay"/>
+    {{valeurTwoWay}}
+</div>
+
+<div>
+    <h3>Event binding</h3>
+    <p>Permet de déclencher une action lors d'un evenement</p>
+    <p>{{valeurEventBinding}}</p>
+    <button (click)="updateWithEvent()">Evenement click</button>
+</div>
